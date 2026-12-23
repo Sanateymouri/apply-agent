@@ -1,0 +1,45 @@
+name: Apply Agent
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "jobs / graduate / review"
+        required: true
+        default: "jobs"
+        type: choice
+        options: [jobs, graduate, review]
+  schedule:
+    - cron: "30 6 * * *"
+permissions:
+  contents: read
+concurrency:
+  group: apply-agent
+  cancel-in-progress: false
+jobs:
+  run-agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+      - name: Run agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          COUNTRY: ${{ vars.COUNTRY || 'DE' }}
+          SEARCH_TERMS: ${{ vars.SEARCH_TERMS || 'software engineer,data analyst,research assistant' }}
+          MAX_RESULTS: "20"
+        run: python -m src.app --mode "${{ github.event.inputs.mode || 'jobs' }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apply-agent-output
+          path: output/
+          if-no-files-found: ignore
+          retention-days: 7
