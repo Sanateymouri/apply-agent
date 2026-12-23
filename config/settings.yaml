@@ -1,0 +1,25 @@
+app:
+  timezone: UTC
+  max_results: 30
+  output_dir: output
+  log_level: INFO
+sources:
+  jobspy:
+    enabled: true
+    sites: ["indeed", "linkedin", "zip_recruiter", "google"]
+  jobmesh:
+    enabled: false
+    search_url: ""
+  freehire:
+    enabled: false
+    search_url: ""
+gemini:
+  model: gemini-2.0-flash
+  temperature: 0.2
+telegram:
+  enabled: true
+safety:
+  allow_form_fill_preview: true
+  allow_submit: false
+  allow_account_creation: false
+  require_human_review: true
