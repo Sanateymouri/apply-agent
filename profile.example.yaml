@@ -1,0 +1,32 @@
+personal:
+  full_name: "YOUR NAME"
+  email: ""
+  phone: ""
+  location: ""
+  linkedin: ""
+  website: ""
+  work_authorization: ""
+education:
+  - institution: ""
+    degree: ""
+    field: ""
+    start_year: ""
+    end_year: ""
+    details: ""
+experience:
+  - organization: ""
+    title: ""
+    start_date: ""
+    end_date: ""
+    achievements: []
+skills: []
+languages: []
+certifications: []
+preferences:
+  target_roles: []
+  target_fields: []
+  countries: ["DE"]
+  remote: true
+  salary_min: null
+  degree_levels: ["Master", "PhD"]
+  notes: ""
